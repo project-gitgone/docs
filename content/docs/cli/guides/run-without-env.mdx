@@ -31,7 +31,7 @@ Put your command after `--`. The CLI exits with its exit code, so it works in sc
 gitgone project policy memory-only
 ```
 
-`gitgone pull` is then refused for this project: secrets are only available through `gitgone run`. Go back with `gitgone project policy standard`.
+`gitgone pull` is then refused for this project, and so is downloading a past version: secrets are only available through `gitgone run`. `gitgone push` and `gitgone rollback` still work, but never write the server's secrets to `.env`. Since the CLI cannot merge what others pushed into your `.env`, `push` warns you when the environment changed since your last sync. Go back with `gitgone project policy standard`.
 </Step>
 </Steps>
 
