@@ -44,6 +44,24 @@ Adds another machine without typing your password there. Run it on a machine alr
 gitgone device pair
 ```
 
+## `device protect`
+
+Requires a FIDO2 security key (YubiKey, SoloKey, Titan...) to use the keys of this machine. They stay in the system keychain, but sealed with a secret that only the security key can produce: each command that signs you in or unlocks your vault asks you to touch it. The key that opens your vault is no longer remembered in the keychain, so someone using your open session cannot read your secrets without the security key.
+
+```bash
+gitgone device protect
+```
+
+It needs the FIDO2 tools of libfido2 (`fido2-token`, `fido2-cred`, `fido2-assert`): package `fido2-tools` on Debian, Ubuntu and Fedora, `libfido2` with Homebrew. If the security key has a PIN, it is asked in the terminal. Without the security key, your password still works.
+
+## `device unprotect`
+
+Stops requiring the security key on this machine, after one last touch.
+
+```bash
+gitgone device unprotect
+```
+
 ## `device rename`
 
 ```bash

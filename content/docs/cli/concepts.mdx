@@ -56,7 +56,7 @@ Your private key is encrypted with your password. The first command that needs i
 
 - `gitgone logout` forgets it. `gitgone config set keychain off` stops remembering it.
 - Your password itself is never stored, only a key derived from it.
-- Anyone using your open session can use the remembered key, like the passwords saved in a browser.
+- Anyone using your open session can use the remembered key, like the passwords saved in a browser. To prevent it, require a security key with `gitgone device protect`: the key is then no longer remembered.
 
 Without a keychain (a server without a desktop session, a container), the password is asked every time. Without a terminal, give it with the `GITGONE_PASSWORD` environment variable, which is never stored:
 
@@ -71,6 +71,8 @@ Your password never leaves your machine: the CLI only sends a key derived from i
 The first time you share a key with someone, the CLI shows the fingerprint of their public key and asks you to confirm it. Compare it with theirs (`gitgone key fingerprint`) through another channel. The fingerprint is then remembered: if the server ever returns another key for them, sharing is refused.
 
 This confirmation is never skipped by `--yes` and never given without a terminal. After a teammate's account was reset, use `gitgone key forget <email>` to accept their new key. When a teammate's account moves from an RSA key to a post-quantum key, the CLI accepts the new key on its own if it is signed by the RSA key you trusted.
+
+The same fingerprints check who pushed each version: every version is signed by its author. The first time you read a version signed by a teammate whose key you do not know yet, the CLI shows its fingerprint and asks you to confirm it. Without a terminal, it trusts it on first use and says so. A version signed by another key than the one remembered for its author is refused.
 
 ## Output and colors
 

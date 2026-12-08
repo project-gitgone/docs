@@ -25,7 +25,7 @@ The Project Key is the "master key" for a specific project.
 - An environment can get a key of its own (`gitgone env rotate`), shared only with the members who can read that environment.
 
 ### 3. Your Account Keys
-Each user has an X-Wing key pair. An attacker must break both X25519 and ML-KEM-768 to open a copy of a key, so a copy of the database taken today stays safe against a future quantum computer. The private key is stored on the server inside an encrypted vault that only you can open:
+Each user has an identity made of two key pairs, derived from one secret: an X-Wing pair, which receives copies of keys, and an ML-DSA-65 pair, which signs the versions they push. An attacker must break both X25519 and ML-KEM-768 to open a copy of a key, so a copy of the database taken today stays safe against a future quantum computer. The fingerprint of a member covers both public keys. The private key is stored on the server inside an encrypted vault that only you can open:
 - Your password is stretched locally with **scrypt** into a master key.
 - Two independent keys are derived from it (HKDF-SHA256): an **authentication key**, sent to the server instead of your password, and a **vault key**, which encrypts your private key and never leaves your machine.
 - The server only stores a hash of the authentication key: knowing it does not help to open your vault.
@@ -44,7 +44,7 @@ The CLI pins each member's key fingerprint the first time it is used (trust on f
 
 ### Migration from RSA keys
 Accounts created before X-Wing had an RSA-4096 key pair. The first time an up-to-date CLI unlocks such an account, it:
-1. generates the X-Wing key pair and signs the new public key with the old RSA key;
+1. generates the new identity (X-Wing and ML-DSA) and signs its public key with the old RSA key;
 2. re-encrypts every project and environment key the user holds for the new key, and their local stashes;
 3. sends everything in one request: the server replaces the RSA copies in a single transaction.
 
@@ -53,5 +53,15 @@ Teammates' CLIs check that signature against the RSA fingerprint they had pinned
 ### 5. Snapshot Integrity
 Each encrypted snapshot is bound to its project, environment and version number (authenticated data of AES-GCM). The server cannot serve the secrets of another environment, nor present an old version under a newer number. The CLI also remembers the latest version it has seen and refuses older ones, which prevents silent rollbacks.
 
-### 6. Key Rotation
+### 6. Signed Versions
+Each version is signed by the member who pushed it, with their ML-DSA-65 key (a post-quantum signature). The signature covers the content, the project, the environment, the version number and the author, and it is stored inside the encrypted version: the server sees nothing more, and a key rotation, which re-encrypts the history, keeps it valid.
+
+Before using a version, the CLI checks the signature, and that the key that signed it is the one it trusts for that member (see [Trusting your teammates' keys](/docs/cli/concepts#trusting-your-teammates-keys)). A version that was changed, or signed by a key the CLI does not expect, is refused. Even a compromised server, or a member who holds the key of an environment, cannot push a version in the name of someone else.
+
+Versions pushed before signed versions are accepted with a warning, until a signed version of the environment is seen: after that, an unsigned newer version is refused. CI tokens check the signature but have no pinned keys to compare with.
+
+### 7. Device Keys and Security Keys
+Each machine has its own keys, kept in the system keychain: one to sign in without a password, and one that opens a copy of your private key stored for that machine. With `gitgone device protect`, they are sealed with a FIDO2 security key (YubiKey, SoloKey, Titan...): the key derives a secret with its hmac-secret extension, the CLI turns it into an AES-256-GCM key, and nothing on the machine opens them without a touch of the security key. This secret is symmetric, so the protection does not rely on elliptic curves. The vault key is then no longer remembered in the keychain.
+
+### 8. Key Rotation
 When a member leaves a team, they may still know the project keys. Removing them with `gitgone team remove` rotates the key of every project of the team: the history is re-encrypted with a new key and shared with the remaining members only. The server checks that no snapshot and no member is left behind, and revokes the project tokens tied to the old key.
