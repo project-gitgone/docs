@@ -22,10 +22,12 @@ Run `gitgone` alone for a guided menu, `gitgone help` for the grouped list of co
 | [`switch`](/docs/cli/commands/secrets#switch) | Work on another environment: its secrets replace the local `.env` |
 | [`stash`](/docs/cli/commands/secrets#stash) | Set aside the changes of the .env that are not pushed yet |
 | [`run`](/docs/cli/commands/secrets#run) | Run a command with the secrets in its environment |
-| [`export`](/docs/cli/commands/secrets#export) | Write the secrets for a CI job: masked GitHub Actions variables, or a dotenv stream |
+| [`export`](/docs/cli/commands/secrets#export) | Write the secrets for a CI job or a tool: masked GitHub Actions variables, dotenv, shell or JSON |
 | [`history`](/docs/cli/commands/secrets#history) | List the versions of an environment |
 | [`log`](/docs/cli/commands/secrets#log) | Show the history of every environment as a graph |
 | [`rollback`](/docs/cli/commands/secrets#rollback) | Restore a previous version as the latest one |
+| [`rotate`](/docs/cli/commands/secrets#rotate) | Change the secrets still known by people who lost access |
+| [`share`](/docs/cli/commands/secrets#share) | Share secrets once with a link, outside GitGone |
 | [`project`](/docs/cli/commands/project#project-info) | Show, create, secure and archive projects |
 | [`env`](/docs/cli/commands/project#env-list) | Manage the environments of the linked project |
 | [`key`](/docs/cli/commands/project#key-share) | Share and verify encryption keys |
@@ -37,6 +39,7 @@ Run `gitgone` alone for a guided menu, `gitgone help` for the grouped list of co
 | [`user`](/docs/cli/commands/administration#user-list) | Invite and manage the users of the instance |
 | [`account`](/docs/cli/commands/account#account-activate) | Activate your account or change your password |
 | [`config`](/docs/cli/commands/account#config-get) | Show or change the configuration |
+| [`device`](/docs/cli/commands/account#device-list) | Manage the machines that log in without a password |
 
 ## Global options
 

@@ -28,6 +28,40 @@ Changes your password. Your vault is re-encrypted on your machine and your other
 gitgone account password
 ```
 
+## `device list`
+
+Lists the machines that can sign in to your account without a password, with when they were added and last used. A machine is added the first time you unlock your vault on it, if the system keychain is available: it gets a signing key and a copy of your private key that only it can open, both kept in the keychain.
+
+```bash
+gitgone device list
+```
+
+## `device pair`
+
+Adds another machine without typing your password there. Run it on a machine already signed in: it shows a code valid for 10 minutes. On the new machine, run `gitgone login --pair <code>`. Both screens then show the same safety code: compare them, then confirm on the first machine. It sends your private key to the new machine encrypted for that machine only, so the server cannot read it, and the safety code stops the server from slipping its own key in.
+
+```bash
+gitgone device pair
+```
+
+## `device rename`
+
+```bash
+gitgone device rename <id> <name>
+```
+
+## `device revoke`
+
+Stops a machine from signing in and ends its sessions. Use it for a lost or replaced machine.
+
+```bash
+gitgone device revoke <id>
+```
+
+<Callout type="info">
+  Your password stays the way back in: `gitgone login --password` works on any machine. Changing your password does not affect your machines. An administrator reset (`gitgone user reset`) revokes all of them.
+</Callout>
+
 ## `config get`
 
 Shows your global settings (`serverUrl`, `userEmail`, `keychain`), or one of them. With `--local`, shows the `.gitgone` file of the folder.

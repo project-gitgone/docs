@@ -9,7 +9,7 @@ GitGone is built on a "trust-no-one" architecture. This means the server is trea
 
 ## The Security Model
 
-The core of GitGone's security is **End-to-End Encryption (E2EE)** using standard cryptographic primitives: AES-256-GCM for content, RSA-OAEP (4096 bits) to share keys, scrypt and HKDF to derive keys from passwords.
+The core of GitGone's security is **End-to-End Encryption (E2EE)** using standard cryptographic primitives: AES-256-GCM for content, the post-quantum hybrid KEM X-Wing (X25519 + ML-KEM-768) to share keys, scrypt and HKDF to derive keys from passwords.
 
 ### 1. Local Encryption
 When you save a secret using the CLI, the following happens on your local machine:
@@ -20,12 +20,12 @@ When you save a secret using the CLI, the following happens on your local machin
 ### 2. The Project Key
 The Project Key is the "master key" for a specific project.
 - It is generated on the machine of the person who creates the project.
-- It is stored on the server, encrypted separately for each member with their public key (RSA-OAEP). Only their private key can open their copy.
+- It is stored on the server, encrypted separately for each member with their public key (X-Wing, then AES-256-GCM). Only their private key can open their copy. Each copy is bound to its project and environment: the server cannot hand you the key of one environment in place of another.
 - It is **never** sent to the server in plain text.
 - An environment can get a key of its own (`gitgone env rotate`), shared only with the members who can read that environment.
 
 ### 3. Your Account Keys
-Each user has an RSA key pair. The private key is stored on the server inside an encrypted vault that only you can open:
+Each user has an X-Wing key pair. An attacker must break both X25519 and ML-KEM-768 to open a copy of a key, so a copy of the database taken today stays safe against a future quantum computer. The private key is stored on the server inside an encrypted vault that only you can open:
 - Your password is stretched locally with **scrypt** into a master key.
 - Two independent keys are derived from it (HKDF-SHA256): an **authentication key**, sent to the server instead of your password, and a **vault key**, which encrypts your private key and never leaves your machine.
 - The server only stores a hash of the authentication key: knowing it does not help to open your vault.
@@ -41,6 +41,14 @@ To add a team member:
 5. The new member downloads it and decrypts the project key with their private key.
 
 The CLI pins each member's key fingerprint the first time it is used (trust on first use), so a server substituting its own public key is detected.
+
+### Migration from RSA keys
+Accounts created before X-Wing had an RSA-4096 key pair. The first time an up-to-date CLI unlocks such an account, it:
+1. generates the X-Wing key pair and signs the new public key with the old RSA key;
+2. re-encrypts every project and environment key the user holds for the new key, and their local stashes;
+3. sends everything in one request: the server replaces the RSA copies in a single transaction.
+
+Teammates' CLIs check that signature against the RSA fingerprint they had pinned, and trust the new key without asking. The server no longer accepts RSA keys or RSA copies: a member who has not run an up-to-date CLI yet cannot receive a key until they do. Copies taken before the migration can still be opened by breaking RSA, so rotate the keys of sensitive environments once every member is migrated (`gitgone env rotate`).
 
 ### 5. Snapshot Integrity
 Each encrypted snapshot is bound to its project, environment and version number (authenticated data of AES-GCM). The server cannot serve the secrets of another environment, nor present an old version under a newer number. The CLI also remembers the latest version it has seen and refuses older ones, which prevents silent rollbacks.

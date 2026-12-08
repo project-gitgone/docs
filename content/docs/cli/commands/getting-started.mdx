@@ -7,13 +7,16 @@ description: Sign in, link a folder and check your setup.
 
 Signs in to the server. Your password never leaves your machine: the CLI derives an authentication key from it. On a GitGone Cloud instance, it opens your browser to sign in with your cloud account. On a new self-hosted server, it creates the first administrator. Accounts created with the previous protocol are upgraded on their next login.
 
+Once your vault has been unlocked on a machine, that machine has a key of its own, kept in the system keychain: the next `gitgone login` signs in with it, without a password or a browser (see [`device`](/docs/cli/commands/account#device-list)).
+
 ```bash
 gitgone login [OPTIONS]
 ```
 
 | Option | Description | Default |
 |---|---|---|
-| `--password` | Use an instance password instead of the GitGone Cloud account. | `false` |
+| `--password` | Use a password instead of this machine's key or the GitGone Cloud account. | `false` |
+| `--pair <code>` | Add this machine to your account with a code shown by `gitgone device pair` on a machine already signed in. | |
 | `--server <url>` | Server to sign in to. It is saved as your default server. | current server |
 
 **Example**
@@ -61,7 +64,7 @@ gitgone whoami
 
 ## `logout`
 
-Forgets the session and the keys stored on this machine, including the vault key remembered in the system keychain. Your server URL and the fingerprints of your teammates are kept.
+Forgets the session and the keys stored on this machine, including the vault key remembered in the system keychain. The key of this machine is revoked: the next login asks for your password again, or a new pairing. Your server URL and the fingerprints of your teammates are kept.
 
 ```bash
 gitgone logout

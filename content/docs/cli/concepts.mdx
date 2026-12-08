@@ -70,7 +70,7 @@ Your password never leaves your machine: the CLI only sends a key derived from i
 
 The first time you share a key with someone, the CLI shows the fingerprint of their public key and asks you to confirm it. Compare it with theirs (`gitgone key fingerprint`) through another channel. The fingerprint is then remembered: if the server ever returns another key for them, sharing is refused.
 
-This confirmation is never skipped by `--yes` and never given without a terminal. After a teammate's account was reset, use `gitgone key forget <email>` to accept their new key.
+This confirmation is never skipped by `--yes` and never given without a terminal. After a teammate's account was reset, use `gitgone key forget <email>` to accept their new key. When a teammate's account moves from an RSA key to a post-quantum key, the CLI accepts the new key on its own if it is signed by the RSA key you trusted.
 
 ## Output and colors
 
