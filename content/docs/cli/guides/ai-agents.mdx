@@ -1,0 +1,20 @@
+---
+title: Work with AI agents
+description: Let a coding agent use your secrets without reading their values.
+---
+
+An AI agent that reads a secret sends it to its model provider, and a file it reads can trick it into asking for one. With `gitgone run`, the agent runs your commands with the secrets, and the values stay out of what it reads.
+
+## Run commands with the secrets
+
+Ask the agent to start your commands with `gitgone run`:
+
+```bash
+gitgone run -- npm test
+```
+
+The command gets the secrets in its environment. Since the agent reads the output through a pipe, not a terminal, every secret value printed by the command is replaced with `••••••`.
+
+<Callout type="info">
+  Masking hides accidental prints, such as a stack trace or a debug log. It does not stop a command from writing a secret to a file or sending it elsewhere.
+</Callout>

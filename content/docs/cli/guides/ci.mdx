@@ -36,6 +36,33 @@ When `GITGONE_TOKEN` is set, `gitgone run` and `gitgone pull` use it. They need 
 
 <Tabs items={['GitHub Actions', 'GitLab CI']}>
   <Tab value="GitHub Actions">
+    The GitGone action installs the CLI and runs your command with the secrets, masked in the logs:
+
+    ```yaml title=".github/workflows/test.yml"
+    name: Test
+
+    on: [push]
+
+    jobs:
+      test:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - uses: actions/setup-node@v4
+            with:
+              node-version: 22
+          - run: npm ci
+          - uses: project-gitgone/cli@vX.Y.Z
+            with:
+              token: ${{ secrets.GITGONE_TOKEN }}
+              server: https://gitgone.example.com
+              run: npm test
+    ```
+
+    Replace `vX.Y.Z` with a [release tag of the CLI](https://github.com/project-gitgone/cli/releases). Without `run`, the action exports the secrets as masked variables for the next steps of the job.
+
+    Without the action, call the CLI yourself:
+
     ```yaml title=".github/workflows/test.yml"
     name: Test
 

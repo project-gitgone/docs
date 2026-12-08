@@ -10,6 +10,7 @@
     "run-without-env",
     "rotate-keys",
     "ci",
+    "ai-agents",
     "scripting"
   ]
 }
