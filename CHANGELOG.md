@@ -1,5 +1,11 @@
 # @project-gitgone/docs
 
+## 26.3.0
+
+### Minor Changes
+
+- [`98d4344`](https://github.com/project-gitgone/docs/commit/98d4344269b68cdbe9df66158d2665850ca694d6) Thanks [@Asuniia](https://github.com/Asuniia)! - Document post-quantum keys and the migration from RSA, passwordless login with machine keys (`gitgone device`, `login --pair`), one-time share links, assisted rotation (`gitgone rotate`), the `shell` and `json` export formats, signed versions and security keys (`gitgone device protect`).
+
 ## 26.2.11
 
 ### Patch Changes
