@@ -1,6 +1,6 @@
 {
   "name": "@project-gitgone/docs",
-  "version": "26.3.0",
+  "version": "26.12.0",
   "private": true,
   "author": "Théo Lagache <theo@lagache.dev>",
   "scripts": {
