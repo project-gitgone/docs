@@ -66,3 +66,12 @@ Forgets the session and the keys stored on this machine, including the vault key
 ```bash
 gitgone logout
 ```
+
+## `update`
+
+Checks npm for a newer version of the CLI and installs it with the package manager it was installed with: npm, pnpm, yarn or bun. It asks before running the install command. With `--check`, it only tells whether a new version exists. If you run the CLI with `npx`, ask for `@latest` instead.
+
+```bash
+gitgone update
+gitgone update --check
+```
