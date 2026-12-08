@@ -58,6 +58,40 @@ gitgone project policy [MODE]
   The policy is a guardrail for well-behaved clients, not a security boundary: any member who can decrypt the secrets can still write them to disk.
 </Callout>
 
+## `project list`
+
+Lists the projects you can see, with their team. Archived projects are hidden unless you pass `--archived`.
+
+```bash
+gitgone project list [--archived]
+```
+
+## `project archive` / `project unarchive`
+
+Archives a project, or restores it. An archived project keeps its secrets, history and audit, but nobody can read or push its secrets and its CI tokens stop working until it is restored. Needs the right to manage the project.
+
+```bash
+gitgone project archive [PROJECT]
+gitgone project unarchive [PROJECT]
+```
+
+| Option | Description | Default |
+|---|---|---|
+| `PROJECT` | Project id or name. | the linked project |
+
+## `project delete`
+
+Deletes an archived project for good: every version of its secrets, its keys, CI tokens and roles. The audit keeps a trace of the deletion. You are asked to type the project name.
+
+```bash
+gitgone project delete [PROJECT] [--confirm NAME]
+```
+
+| Option | Description | Default |
+|---|---|---|
+| `PROJECT` | Project id or name. | the linked project |
+| `--confirm` | The project name, to delete without a prompt (CI, scripts). | asked |
+
 ## `env list`
 
 Lists the environments of the linked project: protection, retention, key, pending rotation, number of versions and last push.
@@ -113,6 +147,23 @@ Gives the environment a new key, or its first key of its own, and re-encrypts it
 
 ```bash
 gitgone env rotate NAME
+```
+
+## `env archive` / `env unarchive`
+
+Archives an environment, or restores it. Its history is kept, but nobody can read or push it and its CI tokens stop working until it is restored. Archived environments are no longer offered when the CLI asks for one.
+
+```bash
+gitgone env archive NAME
+gitgone env unarchive NAME
+```
+
+## `env delete`
+
+Deletes an archived environment for good: every version of its secrets and its CI tokens. You are asked to type its name.
+
+```bash
+gitgone env delete NAME [--confirm NAME]
 ```
 
 ## `key share`
