@@ -1,0 +1,51 @@
+---
+title: Interactive app
+description: Run gitgone alone to open a full-screen app with every action of the CLI.
+---
+
+Run `gitgone` alone in a terminal to open the app. It shows the project and environment of the current folder, what is waiting for you, and every action of the CLI as lists and buttons: there is no command to remember.
+
+```bash
+gitgone
+```
+
+The first time, the CLI asks for your server URL, signs you in and links the folder to a project, then opens the app.
+
+Every command still works as before. The app only opens for `gitgone` alone in an interactive terminal: scripts, CI jobs, `--json` and piped output are not affected.
+
+## Sections
+
+| Section | What it shows |
+|---|---|
+| **Home** | The latest version on the server, the version your `.env` started from, and what needs your attention: secrets still known by people who lost access, an environment that needs a new key, a stash in this folder. Buttons to pull, push, run a command and switch environment. |
+| **Secrets** | The versions of the current environment, with who pushed them and when. Restore a version, share secrets by link, stash your changes, or show the graph of every environment. |
+| **Project** | The environments (protect, retention, new key, archive, restore, delete) and the CI tokens (create, revoke). |
+| **Access** | Who has access to the project and through which role. Give or revoke access, share the key, teams, roles and the audit log. |
+| **Account** | The machines that log in without a password (rename, revoke, pair, security key), your password, settings and log out. |
+
+Secret values are never shown: only the names of the variables appear.
+
+## Search
+
+Press `/` to search every action of the CLI. Type a few words, such as `key` or `token`: each result shows what it does and the equivalent command, so you also learn the command line as you go.
+
+## Keys
+
+| Key | Action |
+|---|---|
+| `Tab` | Move between the menu and the actions |
+| `Up` / `Down` | Choose a section, or an item in a list |
+| `Left` / `Right` | Choose a button |
+| `Enter` | Run the selected button |
+| `/` | Search every action |
+| `r` | Refresh |
+| `Esc` | Close a question or the search, or go back to the menu |
+| `q` | Quit |
+
+Questions (a password, a confirmation, a choice) open in a window inside the app. `Esc` or `Ctrl+C` cancels them.
+
+`run`, `login` and `update` need the whole terminal: the app steps aside while they run, then comes back when you press `Enter`.
+
+## Small terminals
+
+The app needs a terminal of at least 80 columns and 24 rows. In a smaller one, `gitgone` alone shows a short menu of the everyday actions instead.
