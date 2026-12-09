@@ -1,5 +1,11 @@
 # @project-gitgone/docs
 
+## 26.12.1
+
+### Patch Changes
+
+- [`b5aa756`](https://github.com/project-gitgone/docs/commit/b5aa7569a280281996e148c11b43de310c8f8b2e) Thanks [@Asuniia](https://github.com/Asuniia)! - New page for the interactive app of the CLI, and Node.js 22 as the minimum version.
+
 ## 26.3.0
 
 ### Minor Changes
